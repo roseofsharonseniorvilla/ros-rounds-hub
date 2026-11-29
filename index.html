@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rose of Sharon · Resident Safety & Rounds Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--g:#1E6B45;--gd:#134a2f;--gl:#e8f2ec;--gold:#C9A227;--goldl:#fbf3d9;--red:#c0392b;--ink:#1d2b24;--mut:#6b7a72;--bg:#f5f6f1}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Nunito Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:radial-gradient(circle at 15% 0%,#2a8a5a,var(--gd));color:#fff;padding:34px 20px 70px;text-align:center;border-bottom:6px solid var(--gold)}
+header img{height:84px;background:#fff;border-radius:18px;padding:6px;margin-bottom:10px}
+header h1{margin:0;font-size:30px;font-weight:900}
+header p{margin:6px 0 0;color:#d6eadc;font-weight:700}
+.clock{margin-top:14px;font-size:15px;font-weight:800;color:#fff;opacity:.9}
+main{max-width:1050px;margin:-46px auto 40px;padding:0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+a.tile{display:flex;flex-direction:column;gap:6px;background:#fff;border-radius:22px;padding:22px 18px;text-decoration:none;color:var(--ink);box-shadow:0 6px 20px rgba(0,0,0,.07);border:2px solid transparent;transition:transform .15s,border-color .15s}
+a.tile:hover{transform:translateY(-3px);border-color:var(--gold)}
+a.tile i{font-style:normal;font-size:36px}
+a.tile b{font-size:19px;font-weight:900}
+a.tile span{color:var(--mut);font-weight:700;font-size:14px}
+a.tile.pri{background:var(--g);color:#fff}a.tile.pri span{color:#d6eadc}
+a.tile.red{background:#fff5f4}
+a.tile.gold{background:var(--goldl)}
+.sec{margin:28px 4px 12px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--g);font-weight:900}
+.note{background:#fff;border-radius:20px;padding:18px;margin-top:24px;box-shadow:0 6px 20px rgba(0,0,0,.05);border-left:6px solid var(--gold);font-weight:700;color:var(--mut)}
+.note b{color:var(--ink)}
+.warn{display:none;background:var(--red);color:#fff;border-radius:16px;padding:14px 16px;font-weight:800;margin-bottom:14px}
+footer{text-align:center;color:var(--mut);font-weight:700;font-size:13px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<img src="logo.png" alt="" onerror="this.style.display='none'">
+<h1>Resident Safety & Rounds</h1>
+<p>Rose of Sharon Senior Villa · When We Care… They Care.</p>
+<div class="clock" id="clock"></div>
+</header>
+<main>
+<div class="warn" id="warn">This hub isn't connected to the Rounds app yet.</div>
+<div class="grid">
+<a class="tile pri" data-v="board"><i>✅</i><b>Hourly Rounds</b><span>Rounds board for every resident</span></a>
+<a class="tile" data-v="door"><i>🚪</i><b>Front Door</b><span>Sign residents out and back in</span></a>
+<a class="tile red" data-v="newIncident"><i>📝</i><b>Report an Incident</b><span>Falls, injuries, behaviors and more</span></a>
+<a class="tile" data-v="home"><i>📊</i><b>Dashboard</b><span>Live numbers for today</span></a>
+</div>
+<div class="sec">Records</div>
+<div class="grid">
+<a class="tile" data-v="incidents"><i>📋</i><b>Incidents</b><span>Follow up, close and lock</span></a>
+<a class="tile" data-v="residents"><i>👥</i><b>Residents</b><span>Profiles and care needs</span></a>
+</div>
+<div class="sec">Admin</div>
+<div class="grid">
+<a class="tile gold" data-v="reports"><i>🏛️</i><b>State Visit Reports</b><span>Branded PDFs in minutes</span></a>
+<a class="tile" data-v="intake"><i>➕</i><b>New Intake</b><span>Admit a resident</span></a>
+<a class="tile" data-v="bands"><i>🏷️</i><b>QR Wristbands</b><span>Print resident bands</span></a>
+<a class="tile" data-v="staff"><i>🔑</i><b>Staff & PINs</b><span>Add or remove access</span></a>
+<a class="tile" data-v="settings"><i>⚙️</i><b>Settings</b><span>Alerts, curfew and texting</span></a>
+</div>
+<div class="note"><b>Scanning a wristband?</b> Open the camera on the facility device and point it at the QR code. The resident's page opens in the secure app.<br><br><b>Privacy:</b> No resident information is stored on this page. Everything stays inside Rose of Sharon's secure Google account, and only signed-in facility devices with a staff PIN can open it.</div>
+</main>
+<footer>Rose of Sharon Senior Villa · 5410 Lee Avenue, Chattanooga, TN 37410 · 423-822-7673</footer>
+<script>
+const APP_URL = "https://script.google.com/a/macros/roseofsharonseniorvilla.com/s/AKfycbwoDL3uVSq5AqWbjEk4XLCIjxF-1asVUZqfAufsHvl5Y4LMRT16721b8Ga0BVVmLqBc/exec";
+const ok = /^https:\/\/script\.google\.com\//.test(APP_URL);
+if (!ok) document.getElementById('warn').style.display = 'block';
+document.querySelectorAll('a[data-v]').forEach(a => { a.href = ok ? APP_URL + '?view=' + a.dataset.v : '#'; });
+function tick(){document.getElementById('clock').textContent=new Date().toLocaleString([],{weekday:'long',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'});}
+tick();setInterval(tick,30000);
+</script>
+</body>
+</html>
